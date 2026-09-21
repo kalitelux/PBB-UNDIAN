@@ -1,0 +1,68 @@
+SELECT 
+dop.KD_PROPINSI ||'.' ||dop.KD_DATI2 ||'.'|| dop.KD_KECAMATAN ||'.'|| dop.KD_KELURAHAN ||'.'||dop.KD_BLOK ||'-'||dop.NO_URUT ||'.'||dop.KD_JNS_OP AS "NOP",
+dop.TOTAL_LUAS_BUMI AS "ls-tanah",
+dop.TOTAL_LUAS_BNG AS "LT-Bangungn",
+dsp.SUBJEK_PAJAK_ID AS "ID", 
+dsp.NM_WP AS "Subjek",
+CASE 
+	WHEN dob.JNS_BUMI = 1 THEN 'Tanah Bangunan'
+	WHEN dob.JNS_BUMI = 2 THEN 'Kavling'
+	WHEN dob.JNS_BUMI = 3 THEN 'Tanah Kosong'
+	WHEN dob.JNS_BUMI = 4 THEN 'Fasilitas Umum'
+	ELSE 'tidak aktif'
+END AS "Status"
+
+FROM IPROTAXPBB.DAT_OP_BUMI dob INNER JOIN IPROTAXPBB.DAT_OBJEK_PAJAK dop ON (
+	dop.KD_PROPINSI = dob.KD_PROPINSI
+		AND dop.KD_DATI2 = dob.KD_DATI2
+		AND dop.KD_KECAMATAN = dob.KD_KECAMATAN
+		AND dop.KD_KELURAHAN = dob.KD_KELURAHAN
+		AND dop.KD_BLOK = dob.KD_BLOK
+		AND dop.NO_URUT = dob.NO_URUT
+		AND dop.KD_JNS_OP = dob.KD_JNS_OP
+) INNER JOIN IPROTAXPBB.DAT_SUBJEK_PAJAK dsp ON (
+	dop.SUBJEK_PAJAK_ID = dsp.SUBJEK_PAJAK_ID
+)
+WHERE dob.JNS_BUMI = 4
+AND (
+	dsp.NM_WP LIKE 'KUBURAN%'
+		OR dsp.NM_WP LIKE 'MASJID%'
+		OR dsp.NM_WP LIKE 'MESJID%'
+		OR dsp.NM_WP LIKE 'MUSOLA%'
+		OR dsp.NM_WP LIKE 'MUSOLLA%'
+		OR dsp.NM_WP LIKE 'MUSOLLAH%'
+		OR dsp.NM_WP LIKE 'MUSALA%'
+		OR dsp.NM_WP LIKE 'MUSALLA%'
+		OR dsp.NM_WP LIKE 'MUSALLAH%'
+		OR dsp.NM_WP LIKE 'MUSHOLA%'
+		OR dsp.NM_WP LIKE 'MUSHOLLA%'
+		OR dsp.NM_WP LIKE 'MUSHOLLAH%'
+		OR dsp.NM_WP LIKE 'MUSHALA%'
+		OR dsp.NM_WP LIKE 'MUSHALLA%'
+		OR dsp.NM_WP LIKE 'MUSHALLAH%'
+		OR dsp.NM_WP LIKE '%PEMERINTAH%'
+		OR dsp.NM_WP LIKE '%SEKOLAH%'
+		OR dsp.NM_WP LIKE 'SD%'
+		OR dsp.NM_WP LIKE 'SDN%'
+		OR dsp.NM_WP LIKE 'SMP%'
+		OR dsp.NM_WP LIKE 'SMPN%'
+		OR dsp.NM_WP LIKE 'SMA%'
+		OR dsp.NM_WP LIKE 'SMAN%'
+		OR dsp.NM_WP LIKE 'SMK%'
+		OR dsp.NM_WP LIKE '%PUSKESMAS%'
+		OR dsp.NM_WP LIKE '%KANTOR KEPALA DESA%'
+		OR dsp.NM_WP LIKE '%WAKAF%'
+		OR dsp.NM_WP LIKE '%WAKAP%'
+		OR dsp.NM_WP LIKE '%WAQAF%'
+		OR dsp.NM_WP LIKE '%WAQAP%'
+		OR dsp.NM_WP LIKE '%PEMDA%'
+		OR dsp.NM_WP LIKE '%BENGKOK DESA%'
+		OR dsp.NM_WP LIKE '%MAKAM%'
+		OR dsp.NM_WP LIKE '%MAKOM%'
+		OR dsp.NM_WP LIKE '%LANGGAR%'
+		OR dsp.NM_WP LIKE '%PEMDA%'
+		OR dsp.NM_WP LIKE 'TN %'
+		OR dsp.NM_WP LIKE 'TN.%'
+		OR dsp.NM_WP LIKE 'TN/%'
+		OR dsp.NM_WP LIKE '%TANAH NEGARA%'
+)
