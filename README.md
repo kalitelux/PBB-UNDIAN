@@ -7,8 +7,8 @@ PBB Terpatuh ini disusun untuk memberikan penilaian objektif mengenai tingkat ke
 - Volume dan Nilai Pembayaran. Konsistensi pemenuhan kewajiban nominal ketetapan pajak secara penuh.
 - Usia Ketetapan. 2 Tahun
 - Jenis Objek. Selain kode 1, 2, 3
-    - Kode Jenis Objek 1, 2, 3 **Objek Aktif**
-    - Kode Jenis Objek 4, 5 **Objek Tidak Aktif dan Fasum**
+    - Kode Jenis Objek 1, 2, 3 **Objek Aktif** (1 tanah bangunan, 2 kavling siap bangun, 3 tanah kosong)
+    - Kode Jenis Objek 4, 5 **5 Objek Tidak Aktif dan 4 Fasum**
 - BUKU 
 
     | NO    | BUKU         | RANGE                 |
